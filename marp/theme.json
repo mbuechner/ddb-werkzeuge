@@ -1,0 +1,98 @@
+{
+  "name": "ddb-rot",
+  "label": "Deutsche Digitale Bibliothek",
+  "version": "3.2.0",
+  "file": "ddb-rot.css",
+  "sha256": "307306bd5a78f523724a245d54c2778d31c2563a1e5e694d3acc5e38a18b50b2",
+  "bytes": 1031971,
+  "selfContained": true,
+  "size": "16:9",
+  "testedMarpCli": "4.5.1",
+  "requires": [
+    "Custom themes",
+    "HTML enabled",
+    "Modern browser with CSS :has()"
+  ],
+  "themes": [
+    {
+      "name": "ddb-rot",
+      "label": "Deutsche Digitale Bibliothek",
+      "version": "3.2.0",
+      "file": "ddb-rot.css",
+      "sha256": "307306bd5a78f523724a245d54c2778d31c2563a1e5e694d3acc5e38a18b50b2",
+      "bytes": 1031971,
+      "selfContained": true,
+      "size": "16:9",
+      "testedMarpCli": "4.5.1",
+      "requires": [
+        "Custom themes",
+        "HTML enabled",
+        "Modern browser with CSS :has()"
+      ]
+    },
+    {
+      "name": "ddb-blau",
+      "label": "Deutsches Zeitungsportal",
+      "version": "3.2.0",
+      "file": "ddb-blau.css",
+      "sha256": "37ae3628081fbce1c8c24256638fa531fbfd91046cb73027343df867deb50c5c",
+      "bytes": 998318,
+      "selfContained": true,
+      "size": "16:9",
+      "testedMarpCli": "4.5.1",
+      "requires": [
+        "Custom themes",
+        "HTML enabled",
+        "Modern browser with CSS :has()"
+      ]
+    },
+    {
+      "name": "ddb-pro",
+      "label": "DDBpro",
+      "version": "3.2.0",
+      "file": "ddb-pro.css",
+      "sha256": "2c27983b0d9c77d2b4c6ab2665bea6eb347524ae6033a5401090f0db8dce7aff",
+      "bytes": 986147,
+      "selfContained": true,
+      "size": "16:9",
+      "testedMarpCli": "4.5.1",
+      "requires": [
+        "Custom themes",
+        "HTML enabled",
+        "Modern browser with CSS :has()"
+      ]
+    },
+    {
+      "name": "ddb-gruen",
+      "label": "Archivportal-D",
+      "version": "3.2.0",
+      "file": "ddb-gruen.css",
+      "sha256": "fab564a17371c6db23bae4419ccd282eb71ded195e3b90df4f8bb00d4d16f000",
+      "bytes": 983021,
+      "selfContained": true,
+      "size": "16:9",
+      "testedMarpCli": "4.5.1",
+      "requires": [
+        "Custom themes",
+        "HTML enabled",
+        "Modern browser with CSS :has()"
+      ]
+    },
+    {
+      "name": "ddb-aqua",
+      "label": "Sammlungsgut aus kolonialen Kontexten",
+      "version": "3.2.0",
+      "file": "ddb-aqua.css",
+      "sha256": "277b9fc2a3c710bab7b785e880a92e74f71328c97ae69666d134c2d71c574ac4",
+      "bytes": 1029814,
+      "selfContained": true,
+      "size": "16:9",
+      "testedMarpCli": "4.5.1",
+      "requires": [
+        "Custom themes",
+        "HTML enabled",
+        "Modern browser with CSS :has()"
+      ]
+    }
+  ]
+}

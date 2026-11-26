@@ -1,0 +1,127 @@
+name: Versionierte Downloads
+
+on:
+  push:
+    tags: ['v[0-9]*.[0-9]*.[0-9]*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: ${{ !github.event.deleted }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      commit: ${{ steps.revision.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Tag und Commit prüfen
+        id: revision
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$ ]] || { echo "Erwartet wird ein Tag wie v3.2.0 oder v3.2.0-rc.1."; exit 1; }
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run bundle
+      - run: npm test
+      - run: python -B tests/test_issue_pages.py
+      - run: node scripts/check-tracked.mjs
+      - run: git diff --exit-code -- marp downloads plugins/ddb-praesentationen/assets
+      - name: Release-Dateien zusammenstellen
+        shell: python
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          import hashlib
+          import os
+          from pathlib import Path
+          from shutil import copyfile
+
+          target = Path("release-assets")
+          target.mkdir()
+          checksums = []
+          for name in ("ddb-marp-template", "ddb-praesentationen-plugin", "ddb-praesentationen-marketplace"):
+              archive = target / f"{name}-{os.environ['TAG']}.zip"
+              copyfile(Path("downloads") / f"{name}.zip", archive)
+              with archive.open("rb") as stream:
+                  digest = hashlib.file_digest(stream, "sha256").hexdigest()
+              checksums.append(f"{digest}  {archive.name}\n")
+          (target / "SHA256SUMS").write_text("".join(checksums), encoding="ascii")
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-downloads
+          path: release-assets/
+          if-no-files-found: error
+          overwrite: true
+          compression-level: 0
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-downloads
+          path: release-assets
+      - name: Heruntergeladene Dateien prüfen
+        working-directory: release-assets
+        run: sha256sum --check --strict SHA256SUMS
+      - name: Geprüfte Downloads am Versions-Tag veröffentlichen
+        working-directory: release-assets
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          BUILD_COMMIT: ${{ needs.build.outputs.commit }}
+        run: |
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          from subprocess import check_call, check_output, run
+
+          tag = os.environ["TAG"]
+          ref = f"repos/{os.environ['GH_REPO']}/commits/{tag}"
+          commit = check_output(["gh", "api", ref, "--jq", ".sha"], text=True).strip()
+          if commit != os.environ["BUILD_COMMIT"]:
+              raise SystemExit("Der Tag verweist inzwischen auf einen anderen Commit.")
+
+          view = ["gh", "release", "view", tag, "--json", "isDraft,assets"]
+          existing = run(view, capture_output=True, text=True)
+          if existing.returncode:
+              flags = ["--prerelease"] if "-" in tag else []
+              check_call(["gh", "release", "create", tag, "--draft", "--verify-tag", "--generate-notes", *flags])
+              release = json.loads(check_output(view))
+          else:
+              release = json.loads(existing.stdout)
+
+          published = {asset["name"]: asset["digest"] for asset in release["assets"]}
+          missing = []
+          for file in [*sorted(Path(".").glob("*.zip")), Path("SHA256SUMS")]:
+              if file.name in published:
+                  with file.open("rb") as stream:
+                      digest = hashlib.file_digest(stream, "sha256").hexdigest()
+                  if published[file.name] != f"sha256:{digest}":
+                      raise SystemExit(f"Vorhandene Release-Datei weicht ab: {file.name}")
+              else:
+                  missing.append(file.name)
+          if missing:
+              check_call(["gh", "release", "upload", tag, *missing])
+          if release["isDraft"]:
+              check_call(["gh", "release", "edit", tag, "--draft=false"])

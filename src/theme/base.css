@@ -1,0 +1,269 @@
+/* Gemeinsame Layouts für alle DDB-Themes. Farben und Logos: themes.json.
+   Für Marp die eigenständigen Dateien unter marp/ verwenden.
+   Nach Änderungen: npm run release */
+@font-face {font-family:Inter;src:url('./fonts/Inter-Regular.woff2') format('woff2');font-weight:400}
+@font-face {font-family:Inter;src:url('./fonts/Inter-Medium.woff2') format('woff2');font-weight:500}
+@font-face {font-family:Inter;src:url('./fonts/Inter-SemiBold.woff2') format('woff2');font-weight:600}
+@font-face {font-family:Inter;src:url('./fonts/Inter-Bold.woff2') format('woff2');font-weight:700}
+@font-face {font-family:Inter;src:url('./fonts/Inter-Italic.woff2') format('woff2');font-weight:400;font-style:italic}
+@font-face {font-family:Inter;src:url('./fonts/Inter-BoldItalic.woff2') format('woff2');font-weight:700;font-style:italic}
+section {
+ --ddb-text:#000; --ddb-muted:#383838;
+ --ddb-paper:#f4f4f4; --ddb-rule:#c8c8c8; --ddb-edge:64px; --ddb-gap:32px;
+ --ddb-footer-color:#383838; --ddb-gradient:linear-gradient(90deg,var(--ddb-accent-dark),var(--ddb-accent-light));
+ width:1280px;height:720px;box-sizing:border-box;position:relative;
+ display:flex;flex-direction:column;justify-content:flex-start;gap:0;
+ padding:154px 64px 82px;overflow:hidden;background:#fff;color:var(--ddb-text);
+ font:400 28px/1.45 Inter,Arial,sans-serif;letter-spacing:-.015em;
+ -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+section *,section *::before,section *::after {box-sizing:border-box}
+/* Originale Wort-Bild-Marke; markenspezifische Breite, 64 px Rand, unverzerrt. */
+section::before {content:'';position:absolute;top:42px;right:64px;width:var(--ddb-logo-width,320px);height:var(--ddb-logo-height,63px);background:var(--ddb-logo) center/contain no-repeat;z-index:5;pointer-events:none}
+section h1,section h2,section h3 {margin:0;font-weight:700;overflow-wrap:break-word}
+section h1 {font-size:76px;line-height:1.08;letter-spacing:-.045em}
+section h2 {max-width:1110px;margin:0 0 36px;font-size:46px;line-height:1.16;letter-spacing:-.035em}
+section h3 {margin:12px 0 14px;font-size:30px;line-height:1.25;letter-spacing:-.025em}
+section p {margin:0 0 22px}
+section strong {font-weight:700}
+section a {color:var(--ddb-accent-dark);text-decoration-thickness:1px;text-underline-offset:4px}
+section ul,section ol {margin:0;padding-left:1.15em}
+section li {padding-left:6px}
+section li+li {margin-top:16px}
+section li::marker {color:var(--ddb-accent-dark);font-weight:600}
+section ul ul,section ol ol {margin-top:10px;font-size:.85em}
+section img {max-width:100%}
+section code {font-size:.85em;color:var(--ddb-accent-dark)}
+section :is(footer,header),section::after {position:absolute;font-size:15px;letter-spacing:0;line-height:1.4}
+section header {top:62px;left:64px;max-width:710px;color:var(--ddb-muted)}
+section footer {left:64px;right:144px;bottom:30px;color:var(--ddb-footer-color)}
+section footer p,section header p {margin:0}
+section[data-marpit-pagination]::after {content:attr(data-marpit-pagination);bottom:30px;right:64px;width:44px;padding:0;margin:0;text-align:right;color:var(--ddb-footer-color);font-size:15px;font-variant-numeric:tabular-nums}
+section .quelle {position:absolute;left:64px;right:120px;bottom:68px;margin:0;font-size:16px;line-height:1.45;letter-spacing:0;color:var(--ddb-muted)}
+section .akzent {color:var(--ddb-accent-dark)}
+section .klein {font-size:22px;line-height:1.45}
+section .lede {font-size:34px;line-height:1.35}
+
+/* Titel. Ein Markdown-Bild ergänzt optional die rechte Bildbühne. */
+section.titel {justify-content:center;padding-top:142px;padding-bottom:100px}
+section.titel h1 {max-width:650px;font-size:88px;line-height:1.04}
+section.titel h1 strong {color:var(--ddb-accent-dark)}
+section.titel>p:not(:has(img)) {max-width:620px;margin:27px 0 0;font-size:28px}
+section.titel>p:not(:has(img))+p:not(:has(img)) {margin-top:48px;font-size:18px;line-height:1.6;color:var(--ddb-muted)}
+section.titel>p:has(img) {position:absolute;top:148px;right:64px;width:480px;height:536px;margin:0}
+section.titel>p:has(img) img {width:100%;height:100%;object-fit:cover;object-position:center}
+section.titel:has(>p img) h1 {max-width:620px}
+section.titel:has(>p img)>p:not(:has(img)) {max-width:570px}
+section.titel:not(:has(>p img)) {background:var(--ddb-gradient) right bottom/384px 572px no-repeat,#fff}
+section.titel:not(:has(>p img)) h1 {max-width:740px}
+section.titel .quelle {left:736px;right:64px;bottom:10px;font-size:12px}
+section.titel:has(.quelle br):not(.foto-portraet)>p:has(img) {height:496px}
+
+/* Fotografisches Hochformat. Originalträger und Atelieraufdruck bleiben sichtbar. */
+section.titel.foto-portraet {padding-top:140px;padding-bottom:140px}
+section.titel.foto-portraet h1 {font-size:76px;line-height:1.08;max-width:640px}
+section.titel.foto-portraet>p:not(:has(img)) {font-size:25px;line-height:1.55;margin-top:30px;max-width:590px}
+section.titel.foto-portraet>p:has(img) {top:148px;right:64px;width:448px;height:474px;background:var(--ddb-paper)}
+section.titel.foto-portraet>p:has(img) img {object-fit:contain}
+section.titel.foto-portraet .quelle {left:768px;right:64px;bottom:24px;font-size:14px;line-height:1.5}
+
+/* Inhaltsverzeichnis. Drei bis vier Einträge. */
+section.inhalt h2 {max-width:420px;font-size:64px;line-height:1.07}
+section.inhalt>p {max-width:350px;margin-top:28px;color:var(--ddb-muted);font-size:25px}
+section.inhalt>ol {position:absolute;left:544px;right:64px;top:164px;padding:0;list-style:none;counter-reset:agenda}
+section.inhalt>ol>li {position:relative;margin:0;padding:24px 0 25px 88px;border-top:1px solid var(--ddb-rule);font-size:30px;line-height:1.3;counter-increment:agenda}
+section.inhalt>ol>li::before {content:counter(agenda,decimal-leading-zero);position:absolute;left:0;top:19px;color:var(--ddb-accent-dark);font-size:42px;font-weight:700;letter-spacing:-.055em}
+
+/* Überblick. */
+section.ueberblick>p:first-of-type {width:45%;margin-top:16px;font-size:39px;line-height:1.26;font-weight:600;letter-spacing:-.03em}
+section.ueberblick>ul {position:absolute;left:672px;right:64px;top:260px;padding:0;list-style:none;font-size:22px;color:var(--ddb-muted)}
+section.ueberblick>ul>li {padding:16px 0;margin:0;border-top:1px solid var(--ddb-rule)}
+section.ueberblick>ul strong {display:block;margin-bottom:3px;color:var(--ddb-accent-dark);font-size:27px}
+
+/* Kapitel. Originale Bildmarke, Samenkorn sichtbar, kein Spiegeln. */
+section.abschnitt {padding:182px 64px 100px 620px;justify-content:center;color:#fff;--ddb-footer-color:#fff;background:url('./logos/logo-signet-white.svg') left -94px top 105px/610px auto no-repeat,var(--ddb-gradient)}
+section.abschnitt::before,section.statement::before,section.zitat::before,section.vollbild::before {background-image:var(--ddb-logo-negative)}
+section.abschnitt h1 {position:relative;font-size:66px;line-height:1.08;max-width:600px}
+section.abschnitt>p {position:relative;margin:28px 0 0;max-width:540px;font-size:24px}
+section.abschnitt header,section.statement header,section.zitat header,section.vollbild header {color:#fff}
+section.abschnitt a,section.statement a,section.zitat a,section.vollbild a {color:inherit}
+
+/* Objekt + Erläuterung. Das gesamte Objekt bleibt sichtbar. */
+section.bild-text>p:has(img) {position:absolute;left:64px;top:250px;width:660px;height:390px;margin:0;background:var(--ddb-paper)}
+section.bild-text>p:has(img) img {width:100%;height:100%;object-fit:contain}
+section.bild-text>:is(h3,p:not(:has(img)),ul) {margin-left:728px;max-width:424px}
+section.bild-text h3 {margin-top:3px;margin-bottom:25px;font-size:36px;color:var(--ddb-accent-dark)}
+section.bild-text>p:not(:has(img)) {font-size:24px;line-height:1.5}
+section.bild-text .quelle {bottom:50px;right:auto;width:660px;font-size:14px}
+section.bild-text:has(.quelle br)>p:has(img) {height:350px}
+
+/* Vollbild. Bildunterschrift mit dem Verlauf aus dem Online-Guide. */
+section.vollbild {padding:388px 64px 104px;color:#fff;--ddb-footer-color:#fff;background:#383838}
+section.vollbild>p:has(img) {position:absolute;inset:0;width:100%;height:100%;margin:0;z-index:0}
+section.vollbild>p:has(img)::after {content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgb(var(--ddb-overlay-rgb) / 100%) 0%,rgb(var(--ddb-overlay-rgb) / 66%) 23%,rgb(var(--ddb-overlay-rgb) / 0%) 75%),linear-gradient(180deg,rgb(var(--ddb-overlay-rgb) / 61%) 0%,rgb(var(--ddb-overlay-rgb) / 0%) 35%)}
+section.vollbild>p:has(img) img {width:100%;height:100%;object-fit:cover}
+section.vollbild h1 {position:relative;z-index:1;font-size:72px;max-width:1030px}
+section.vollbild>p:not(:has(img)) {position:relative;z-index:1;margin-top:24px;font-size:24px}
+section.vollbild .quelle {color:#fff;z-index:1;bottom:30px;font-size:14px}
+
+/* Für Motive in der unteren Bildhälfte: Text und dunkler Verlauf nach oben. */
+section.vollbild.text-oben {padding-top:160px;padding-bottom:100px}
+section.vollbild.text-oben h1 {font-size:68px;max-width:760px}
+section.vollbild.text-oben>p:has(img) img {object-position:center 70%}
+section.vollbild.text-oben>p:has(img)::after {background:linear-gradient(180deg,rgb(var(--ddb-overlay-rgb) / 88%) 0%,rgb(var(--ddb-overlay-rgb) / 67%) 48%,rgb(var(--ddb-overlay-rgb) / 0%) 65%),linear-gradient(0deg,rgb(var(--ddb-overlay-rgb) / 92%) 0%,rgb(var(--ddb-overlay-rgb) / 0%) 25%)}
+
+/* Kennzahl. Weiterhin kompatibel mit ### Über **66** Millionen. */
+section.kennzahlen h2 {margin-bottom:20px}
+section.kennzahlen>h3 {color:var(--ddb-accent-dark);font-size:52px;line-height:1;margin:0;padding:24px 0 27px;border-bottom:2px solid var(--ddb-accent-dark);letter-spacing:-.05em}
+section.kennzahlen>h3 strong {font-size:224px;line-height:.97;letter-spacing:-.075em;margin:0 10px}
+section.kennzahlen>h3+p {font-size:34px;font-weight:600;margin-top:25px}
+section.kennzahlen>h3+p+p {max-width:970px;color:var(--ddb-muted);font-size:17px;line-height:1.5;margin-top:10px}
+
+/* Vier Fakten. Eine zusammenhängende Textform je Kennzahl beim PPTX-Export. */
+section.fakten {padding:236px 64px 68px}
+section.fakten>h2 {position:absolute;left:64px;right:64px;top:140px;margin:0;font-size:42px;line-height:1.12;letter-spacing:-.035em}
+section.fakten .fakten-raster {position:absolute;left:64px;right:64px;top:236px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px;gap:20px 32px}
+section.fakten .fakten-raster>div {min-width:0;border-top:2px solid var(--ddb-accent-dark);padding-top:10px}
+section.fakten .fakten-raster h3 {margin:0 0 6px;font-size:82px;line-height:1.08;letter-spacing:-.06em;color:var(--ddb-accent-dark);font-variant-numeric:tabular-nums}
+section.fakten .fakten-raster p {margin:0;font-size:26px;line-height:1.2;letter-spacing:-.015em}
+section.fakten .quelle {left:64px;right:64px;bottom:62px;font-size:15px;line-height:1.4}
+
+/* Zwei Spalten. HTML nur als Hülle, Inhalte bleiben Markdown. */
+section .spalten {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px}
+section .spalten>div {min-width:0;border-top:2px solid var(--ddb-accent-dark);padding-top:16px}
+section .spalten h3 {font-size:34px;margin:0 0 22px;color:var(--ddb-accent-dark)}
+section .spalten p {font-size:27px}
+section .spalten ul {font-size:24px}
+section.vergleich .spalten {margin-top:14px}
+
+/* Ablauf. Native nummerierte Liste. */
+section.prozess>p {max-width:1030px;font-size:28px;color:var(--ddb-muted)}
+section.prozess>ol {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;padding:0;margin-top:36px;list-style:none;counter-reset:phase}
+section.prozess>ol>li {margin:0;padding:21px 0 0;border-top:2px solid var(--ddb-accent-dark);counter-increment:phase;font-size:23px;line-height:1.45}
+section.prozess>ol>li::before {content:counter(phase,decimal-leading-zero);display:block;margin-bottom:30px;color:var(--ddb-accent-dark);font-size:66px;line-height:1;font-weight:700;letter-spacing:-.06em}
+section.prozess>ol strong {display:block;margin-bottom:12px;font-size:28px}
+
+/* Zitat. Inter Italic aus dem Online-Styleguide. */
+section.zitat {background:#383838;color:#fff;--ddb-footer-color:#fff;padding-top:200px}
+section.zitat blockquote {position:relative;padding:18px 48px 0 100px;margin:0;font-size:45px;line-height:1.35;font-style:italic;font-weight:400}
+section.zitat blockquote::before {content:'„';position:absolute;left:-6px;top:-96px;font-style:normal;font-weight:700;font-size:190px;line-height:1;color:#fff}
+section.zitat blockquote p {margin:0}
+section.zitat>p {margin:44px 0 0 100px;font-size:19px;max-width:940px}
+
+/* Tabelle. */
+section table {width:100%;border-collapse:collapse;font-size:24px;line-height:1.4;margin-top:16px}
+section th {padding:18px 20px;text-align:left;background:var(--ddb-accent-dark);color:#fff;font-size:22px;font-weight:600}
+section td {padding:18px 20px;border-bottom:1px solid var(--ddb-rule);vertical-align:top}
+section tbody tr:nth-child(even) {background:var(--ddb-paper)}
+section td:first-child {font-weight:600}
+
+/* Arbeitsfolien. Volle Nutzbreite, 32 px Spaltenabstand, 416 px Textraum.
+   Logo, Titelzone und Fußzeile bleiben unabhängig vom Inhalt frei. */
+section:is(.text,.liste,.nummeriert,.zwei-inhalte,.zwei-listen,.kompakt,.text-bild,.bild-text-basis,.bild-gross,.diagramm) {
+ padding:236px 64px 68px;font-size:28px;line-height:1.3;
+}
+section:is(.text,.liste,.nummeriert,.zwei-inhalte,.zwei-listen,.kompakt,.text-bild,.bild-text-basis,.bild-gross,.diagramm)>h2 {
+ position:absolute;left:64px;right:64px;top:140px;max-width:none;margin:0;
+ font-size:42px;line-height:1.12;letter-spacing:-.035em;
+}
+section:is(.text,.liste,.nummeriert,.zwei-inhalte,.zwei-listen,.kompakt,.text-bild,.bild-text-basis) p {margin:0 0 16px}
+section:is(.text,.liste,.nummeriert,.zwei-inhalte,.zwei-listen,.kompakt,.text-bild,.bild-text-basis) h3 {font-size:30px;color:var(--ddb-accent-dark);margin:0 0 14px}
+section:is(.text,.liste,.nummeriert,.zwei-listen,.text-bild,.bild-text-basis) li {padding-left:4px}
+section:is(.text,.liste,.nummeriert,.zwei-listen,.text-bild,.bild-text-basis) li+li {margin-top:12px}
+section:is(.text,.liste,.nummeriert,.zwei-listen,.text-bild,.bild-text-basis) :is(ul,ol) :is(ul,ol) {font-size:26px;margin-top:10px}
+section:is(.text,.liste,.nummeriert,.zwei-listen,.text-bild,.bild-text-basis) :is(ul,ol) :is(ul,ol) :is(ul,ol) {font-size:24px}
+section:is(.text,.liste,.nummeriert,.zwei-listen,.text-bild,.bild-text-basis) ul ul {list-style-type:'–  '}
+section:is(.text,.liste,.nummeriert,.zwei-listen,.text-bild,.bild-text-basis) ul ul ul {list-style-type:circle}
+section.nummeriert ol ol {list-style-type:lower-alpha}
+section.nummeriert ol ol ol {list-style-type:lower-roman}
+section .arbeits-spalten {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+section .arbeits-spalten>div {min-width:0}
+section.kompakt {font-size:24px;line-height:1.3}
+section:is(.text-bild,.bild-text-basis)>p:has(img) {position:absolute;top:236px;right:64px;width:560px;height:366px;margin:0;background:var(--ddb-paper)}
+section:is(.text-bild,.bild-text-basis)>p:has(img) img {width:100%;height:100%;object-fit:contain}
+section.text-bild>.bild-begleittext {width:560px}
+section.bild-text-basis>p:has(img) {left:64px;right:auto}
+section.bild-text-basis>.bild-begleittext {width:560px;margin-left:592px}
+section:is(.text-bild,.bild-text-basis) .quelle {top:614px;bottom:auto;left:656px;right:64px;font-size:14px;line-height:1.3}
+section.bild-text-basis .quelle {left:64px;right:656px}
+section.bild-gross>p:has(img) {width:1152px;height:380px;margin:0;background:var(--ddb-paper)}
+section.bild-gross>p:has(img) img {width:100%;height:100%;object-fit:contain}
+section.bild-gross .quelle,section.diagramm .quelle {top:628px;bottom:auto;right:64px;font-size:14px;line-height:1.3}
+
+/* Breite Oberflächen-Demo mit drei getrennt bearbeitbaren Erläuterungen. */
+section.demo {padding:236px 64px 68px}
+section.demo>h2 {position:absolute;left:64px;right:64px;top:140px;margin:0;font-size:42px;line-height:1.12;letter-spacing:-.035em}
+section.demo>p:has(img) {position:absolute;left:64px;top:236px;width:832px;height:376px;margin:0;background:var(--ddb-paper)}
+section.demo>p:has(img) img {width:100%;height:100%;object-fit:contain}
+section.demo .demo-hinweise {position:absolute;left:928px;right:64px;top:236px;display:grid;grid-template-rows:repeat(3,116px);gap:14px}
+section.demo .demo-hinweise h3 {font-size:26px;line-height:1.2;margin:0 0 8px;color:var(--ddb-accent-dark)}
+section.demo .demo-hinweise p {font-size:24px;line-height:1.3;margin:0}
+section.demo .quelle {top:628px;bottom:auto;right:64px;font-size:14px;line-height:1.3}
+section .balkendiagramm {display:grid;gap:26px;padding:24px 0}
+section .balkenzeile {display:grid;grid-template-columns:220px 1fr 80px;gap:24px;align-items:center;font-size:26px}
+section .balkenspur {height:48px;background:var(--ddb-paper)}
+section .balken {height:48px;background:var(--ddb-gradient)}
+section .balkenwert {font-weight:700;color:var(--ddb-accent-dark)}
+/* Netzwerkdiagramm: echte Flächen und Texte auch im PowerPoint-Export. */
+section .ddb-netz {display:grid;grid-template-columns:250px 48px 428px 48px 250px;gap:32px;align-items:center;margin-top:30px}
+section .netz-spalte {display:grid;gap:24px}
+section .netz-spalte>div {background:var(--ddb-paper);padding:22px 16px;text-align:center;font-size:25px;font-weight:600}
+section .netz-pfeil {font-size:40px;text-align:center;color:var(--ddb-accent-dark)}
+section .netz-zentrale {background:var(--ddb-gradient);color:#fff;padding:54px 24px;text-align:center}
+section .netz-zentrale strong {display:block;font-size:32px;line-height:1.2}
+section .netz-zentrale span {display:block;font-size:18px;margin-top:24px}
+
+/* Leitgedanke. */
+section.statement {justify-content:center;padding-top:150px;padding-bottom:100px;color:#fff;--ddb-footer-color:#fff;background:var(--ddb-gradient)}
+section.statement h1 {font-size:86px;line-height:1.08;max-width:1130px}
+section.statement>p {max-width:1000px;margin-top:35px;font-size:26px}
+
+/* Abschluss. */
+section.schluss {justify-content:center;padding:160px 64px 90px 540px;background:url('./logos/logo-signet-white.svg') left -88px top 150px/530px auto no-repeat,var(--ddb-gradient) left top/448px 100% no-repeat,#fff}
+section.schluss h1 {font-size:70px;line-height:1.08}
+section.schluss>p {margin:32px 0 0;font-size:24px;line-height:1.65}
+section.schluss>p+p {margin-top:24px;font-size:20px}
+
+/* Anhang. Keine automatische Textverkleinerung. */
+section.quellen h2 {margin-bottom:26px}
+section.quellen>ol {font-size:21px;line-height:1.45}
+section.quellen>ol>li+li {margin-top:22px}
+section.quellen>p {font-size:18px;color:var(--ddb-muted);margin-top:28px}
+@media (prefers-reduced-motion:reduce) {section,section * {animation:none!important;transition:none!important}}
+
+/* Positiv / Negativ: derselbe Satzspiegel, dieselbe unverzerrte Bildmarke.
+   Die dunkle Lesezone trägt weiße Schrift auch bei Grün und Aqua. */
+section:is(.titel,.abschnitt,.statement,.schluss):is(.positiv,.negativ) {
+ --ddb-motif:var(--ddb-signet-positive);
+ --ddb-variant-background:#fff;
+ --ddb-footer-color:#383838;
+ color:#000;
+}
+section:is(.titel,.abschnitt,.statement,.schluss).negativ {
+ --ddb-motif:url('./logos/logo-signet-white.svg');
+ --ddb-variant-background:linear-gradient(160deg,var(--ddb-accent-dark) 0%,var(--ddb-accent-dark) 72%,var(--ddb-accent-light) 100%);
+ --ddb-footer-color:#fff;
+ color:#fff;
+}
+section:is(.titel,.abschnitt,.statement,.schluss).positiv::before {background-image:var(--ddb-logo)}
+section:is(.titel,.abschnitt,.statement,.schluss).negativ::before {background-image:var(--ddb-logo-negative)}
+section:is(.titel,.abschnitt,.statement,.schluss):is(.positiv,.negativ) header {color:inherit}
+section:is(.titel,.abschnitt,.statement,.schluss).positiv :is(h1,strong) {color:var(--ddb-accent-dark)}
+section:is(.titel,.abschnitt,.statement,.schluss).negativ :is(h1,strong,a,p) {color:inherit}
+section:is(.titel,.abschnitt,.statement,.schluss).negativ[data-marpit-pagination]::after {background:var(--ddb-accent-dark);width:32px;text-align:center;border-radius:2px}
+section.titel:is(.positiv,.negativ):not(:has(>p img)) {
+ background:var(--ddb-motif) right -110px top 180px/570px auto no-repeat,var(--ddb-variant-background);
+}
+section.titel:is(.positiv,.negativ) h1 {max-width:720px;font-size:82px}
+section.titel:is(.positiv,.negativ)>p:not(:has(img)) {max-width:690px}
+section.abschnitt:is(.positiv,.negativ) {
+ background:var(--ddb-motif) left -94px top 105px/610px auto no-repeat,var(--ddb-variant-background);
+}
+section.statement:is(.positiv,.negativ) {
+ background:var(--ddb-motif) right -160px top 180px/420px auto no-repeat,var(--ddb-variant-background);
+}
+section.statement:is(.positiv,.negativ) h1 {max-width:920px;font-size:80px}
+section.statement:is(.positiv,.negativ)>p {max-width:900px}
+section.schluss:is(.positiv,.negativ) {
+ background:var(--ddb-motif) left -88px top 150px/530px auto no-repeat,var(--ddb-variant-background);
+}

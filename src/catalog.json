@@ -1,0 +1,66 @@
+{
+  "examples": [
+    {
+      "name": "start",
+      "label": "Startvorlage",
+      "source": "examples/start/start.md",
+      "theme": "ddb-rot"
+    },
+    {
+      "name": "beispiel",
+      "label": "Deutsche Digitale Bibliothek",
+      "source": "examples/ddb/beispiel.md",
+      "theme": "ddb-rot"
+    },
+    {
+      "name": "zpd",
+      "label": "Deutsches Zeitungsportal",
+      "source": "examples/zpd/zpd.md",
+      "theme": "ddb-blau"
+    },
+    {
+      "name": "ddbpro",
+      "label": "DDBpro",
+      "source": "examples/ddbpro/ddbpro.md",
+      "theme": "ddb-pro"
+    },
+    {
+      "name": "apd",
+      "label": "Archivportal-D",
+      "source": "examples/apd/apd.md",
+      "theme": "ddb-gruen"
+    },
+    {
+      "name": "ccc",
+      "label": "Sammlungsgut aus kolonialen Kontexten",
+      "source": "examples/ccc/ccc.md",
+      "theme": "ddb-aqua"
+    }
+  ],
+  "reportFiles": [
+    "bericht.md", "bericht.pdf", "folien.md", "folien.pdf", "folien.pptx", "kennzahlen.csv", "preview.jpg"
+  ],
+  "media": [
+    "ddb-atelierportraet.jpg",
+    "ddb-blossfeldt-wolfsmilch.jpg",
+    "ddb-goerlitzer-bahnhof.jpg",
+    "ddb-hermelin.jpg",
+    "ddb-krause-seestueck.jpg",
+    "ddb-mosson-tulpen.jpg",
+    "sources.json",
+    "ddb-zeitungsjunge-detail.jpg",
+    "ddb-vossische-druckerei-detail.jpg",
+    "dzp-berliner-tageblatt-1900-01-03.jpg",
+    "dzp-dresdner-nachrichten-1900-01-02.jpg",
+    "zpd-sources.json",
+    "ddb-stiftsbrief.jpg",
+    "ddb-urkunde-tuebingen.jpg",
+    "ddb-malangan-vogel.jpg",
+    "ddb-trommel.jpg",
+    "portale-sources.json",
+    "ddb-sternkarte-berlin.jpg",
+    "ddb-sternkarte-dresden.jpg",
+    "ddb-wunderkammer.jpg",
+    "dzp-startseite-2026-11-23.jpg"
+  ]
+}

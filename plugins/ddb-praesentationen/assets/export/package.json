@@ -1,0 +1,31 @@
+{
+  "name": "ddb-marp-vorlage",
+  "version": "3.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "marp": "marp",
+    "pptx": "node scripts/export-pptx.mjs"
+  },
+  "devDependencies": {
+    "@marp-team/marp-cli": "4.5.1",
+    "fflate": "0.8.3",
+    "markdown-it": "14.3.3",
+    "pptxgenjs": "4.0.1",
+    "puppeteer-core": "25.19.0"
+  },
+  "overrides": {
+    "@marp-team/marp-cli": {
+      "puppeteer-core": "$puppeteer-core"
+    },
+    "@marp-team/marp-core": {
+      "katex": "0.19.1"
+    },
+    "pptxgenjs": {
+      "image-size": "2.2.0"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "ddb-rot": {
+    "label": "Deutsche Digitale Bibliothek",
+    "accentDark": "#A5003B",
+    "accentLight": "#EC0A3C",
+    "overlay": "#260404",
+    "logo": "./logos/DDB_Logo_RGB_Reduziert_Claim.svg"
+  },
+  "ddb-blau": {
+    "label": "Deutsches Zeitungsportal",
+    "accentDark": "#2D4694",
+    "accentLight": "#0096CC",
+    "overlay": "#071B3E",
+    "logo": "./logos/DZP_Logo_RGB_Reduziert.svg"
+  },
+  "ddb-pro": {
+    "label": "DDBpro",
+    "logoWidth": 240,
+    "accentDark": "#A5003B",
+    "accentLight": "#EC0A3C",
+    "overlay": "#260404",
+    "logo": "./logos/logo-ddbpro-RGB.svg"
+  },
+  "ddb-gruen": {
+    "label": "Archivportal-D",
+    "logoWidth": 208,
+    "logoViewBox": [0, 0, 408, 125],
+    "accentDark": "#458240",
+    "accentLight": "#95BE1B",
+    "overlay": "#10260E",
+    "logo": "./logos/APD-Logo-2022.svg"
+  },
+  "ddb-aqua": {
+    "label": "Sammlungsgut aus kolonialen Kontexten",
+    "logoWidth": 240,
+    "accentDark": "#00818E",
+    "accentLight": "#00B5C2",
+    "overlay": "#06262A",
+    "logo": "./logos/CCC_Logo_RGB_Reduziert.svg"
+  }
+}

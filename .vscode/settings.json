@@ -1,0 +1,10 @@
+{
+  "markdown.marp.themes": [
+    "./marp/ddb-rot.css",
+    "./marp/ddb-blau.css",
+    "./marp/ddb-pro.css",
+    "./marp/ddb-gruen.css",
+    "./marp/ddb-aqua.css"
+  ],
+  "markdown.marp.html": "all"
+}

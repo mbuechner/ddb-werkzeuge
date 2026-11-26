@@ -1,0 +1,4 @@
+interface:
+  display_name: "Die Deutsche Digitale Bibliothek nutzen"
+  short_description: "Publikumsanfragen beantworten und DDB-Bestände auswerten"
+  default_prompt: "Nutze $ddb-nutzen für eine Antwort auf diese Anfrage: Ich sehe bei einem Fund nur das Titelblatt. Wo kann ich den ganzen Band lesen? Hier ist der Objektlink: …"

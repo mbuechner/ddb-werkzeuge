@@ -1,0 +1,46 @@
+name: Template prüfen
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Prüfung (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Abhängigkeiten installieren
+        run: npm ci
+      - name: Theme und Startpaket bauen
+        run: npm run bundle
+      - name: Portabilität und Veröffentlichungspaket prüfen
+        run: npm test
+      - name: Seitenzuordnung in Zeitungsausgaben prüfen
+        run: python -B tests/test_issue_pages.py
+      - name: Veröffentlichungsdateien zusammenstellen
+        run: npm run pages
+      - name: Mitgelieferte Dateien in Git prüfen
+        run: node scripts/check-tracked.mjs
+      - name: Mitgelieferte Dateien auf Aktualität prüfen
+        run: git diff --exit-code -- marp downloads plugins/ddb-praesentationen/assets

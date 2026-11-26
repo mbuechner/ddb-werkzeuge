@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "objectId": "SSON44ZSTL6TYOAMW6AFPZBXRIRWOZIG",
+      "portalUrl": "https://www.deutsche-digitale-bibliothek.de/item/SSON44ZSTL6TYOAMW6AFPZBXRIRWOZIG",
+      "ddbPortalUrl": "https://www.deutsche-digitale-bibliothek.de/item/SSON44ZSTL6TYOAMW6AFPZBXRIRWOZIG",
+      "title": "Zeitungsjunge",
+      "creator": "Georges Jeanniot",
+      "date": "1879",
+      "institution": "Kunsthalle Bremen – Der Kunstverein in Bremen",
+      "file": "ddb-zeitungsjunge-detail.jpg",
+      "mimeType": "image/jpeg",
+      "mediaRef": "1d9b4bc5-a290-47cb-acc0-b334232fd9c8",
+      "downloadUrl": "https://iiif.deutsche-digitale-bibliothek.de/image/2/1d9b4bc5-a290-47cb-acc0-b334232fd9c8/960,660,1210,820/max/0/default.jpg",
+      "retrievedAt": "2026-11-22T21:05:16.731Z",
+      "metadataUrl": "https://api.deutsche-digitale-bibliothek.de/2/items/SSON44ZSTL6TYOAMW6AFPZBXRIRWOZIG/binaries",
+      "rights": {
+        "label": "Public Domain Mark 1.0",
+        "url": "http://creativecommons.org/publicdomain/mark/1.0/",
+        "credit": "Georges Jeanniot, Zeitungsjunge, 1879. Kunsthalle Bremen – Der Kunstverein in Bremen.",
+        "verified": true
+      },
+      "selection": {
+        "basis": "explicit",
+        "userCriteria": "Alle vier Motive, einschließlich CC BY-SA 4.0",
+        "permissionNote": null
+      },
+      "usage": "Ausschnitt: Druckplatte ohne weiten Blattrand",
+      "region": "960,660,1210,820",
+      "fullImageUrl": "https://iiif.deutsche-digitale-bibliothek.de/image/2/1d9b4bc5-a290-47cb-acc0-b334232fd9c8/full/max/0/default.jpg",
+      "derivativeLicense": null,
+      "notes": null
+    },
+    {
+      "objectId": "NZGK5HO6O4RLDPZBIGSB6UDTII3X6DSY",
+      "portalUrl": "https://www.deutsche-digitale-bibliothek.de/item/NZGK5HO6O4RLDPZBIGSB6UDTII3X6DSY",
+      "ddbPortalUrl": "https://www.deutsche-digitale-bibliothek.de/item/NZGK5HO6O4RLDPZBIGSB6UDTII3X6DSY",
+      "title": "Vossische Zeitung in Berlin, Druckerei",
+      "creator": null,
+      "date": "vor 1920?",
+      "institution": "Bildarchiv Foto Marburg",
+      "file": "ddb-vossische-druckerei-detail.jpg",
+      "mimeType": "image/jpeg",
+      "mediaRef": "63be8e9f-1351-49f9-a854-56115c71600f",
+      "downloadUrl": "https://iiif.deutsche-digitale-bibliothek.de/image/2/63be8e9f-1351-49f9-a854-56115c71600f/20,130,915,385/max/0/default.jpg",
+      "retrievedAt": "2026-11-22T21:05:16.764Z",
+      "metadataUrl": "https://api.deutsche-digitale-bibliothek.de/2/items/NZGK5HO6O4RLDPZBIGSB6UDTII3X6DSY/binaries",
+      "rights": {
+        "label": "CC BY-SA 4.0",
+        "url": "http://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Fotograf/in unbekannt, Vossische Zeitung in Berlin, Druckerei, vor 1920?. Bildarchiv Foto Marburg. Fotokonvolut: Archiv Dr. Franz Stoedtner. Bilddatei-Nr. mi03797a06. Beschnitt; CC BY-SA 4.0.",
+        "verified": true
+      },
+      "selection": {
+        "basis": "explicit",
+        "userCriteria": "Alle vier Motive, einschließlich CC BY-SA 4.0",
+        "permissionNote": null
+      },
+      "usage": "Beschnitt auf den fotografischen Bildbereich",
+      "region": "20,130,915,385",
+      "fullImageUrl": "https://iiif.deutsche-digitale-bibliothek.de/image/2/63be8e9f-1351-49f9-a854-56115c71600f/full/max/0/default.jpg",
+      "derivativeLicense": "http://creativecommons.org/licenses/by-sa/4.0/",
+      "notes": "Datierung im Datensatz unsicher: vor 1920?"
+    },
+    {
+      "objectId": "PRU73BANVLDSPX2HZ27GLXPEDYJDQMPA",
+      "portalUrl": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/PRU73BANVLDSPX2HZ27GLXPEDYJDQMPA",
+      "ddbPortalUrl": "https://www.deutsche-digitale-bibliothek.de/item/PRU73BANVLDSPX2HZ27GLXPEDYJDQMPA",
+      "title": "Berliner Tageblatt und Handels-Zeitung, Morgen-Ausgabe, 3. Januar 1900, Seite 1",
+      "creator": null,
+      "date": "1900-01-03",
+      "institution": "Staatsbibliothek zu Berlin – Preußischer Kulturbesitz",
+      "file": "dzp-berliner-tageblatt-1900-01-03.jpg",
+      "mimeType": "image/jpeg",
+      "mediaRef": "5110d3db-0fcd-4b42-8096-196af12881d4",
+      "downloadUrl": "https://iiif.deutsche-digitale-bibliothek.de/image/2/5110d3db-0fcd-4b42-8096-196af12881d4/full/max/0/default.jpg",
+      "retrievedAt": "2026-11-22T21:02:28.877Z",
+      "metadataUrl": "https://api.deutsche-digitale-bibliothek.de/2/items/PRU73BANVLDSPX2HZ27GLXPEDYJDQMPA/binaries",
+      "rights": {
+        "label": "Public Domain Mark 1.0",
+        "url": "http://creativecommons.org/publicdomain/mark/1.0/",
+        "credit": "Berliner Tageblatt und Handels-Zeitung, Morgen-Ausgabe, 3. Januar 1900, Seite 1. Digitalisierung: Staatsbibliothek zu Berlin – Preußischer Kulturbesitz.",
+        "verified": true
+      },
+      "selection": {
+        "basis": "explicit",
+        "userCriteria": "Alle vier Motive, einschließlich CC BY-SA 4.0",
+        "permissionNote": null
+      },
+      "usage": "Vollständige erste digitalisierte Seite",
+      "region": "full",
+      "fullImageUrl": "https://iiif.deutsche-digitale-bibliothek.de/image/2/5110d3db-0fcd-4b42-8096-196af12881d4/full/max/0/default.jpg",
+      "derivativeLicense": null,
+      "notes": null
+    },
+    {
+      "objectId": "HMGDQY4PUDQJRYAEGICGG65JHQ3G2G3S",
+      "portalUrl": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/HMGDQY4PUDQJRYAEGICGG65JHQ3G2G3S",
+      "ddbPortalUrl": "https://www.deutsche-digitale-bibliothek.de/item/HMGDQY4PUDQJRYAEGICGG65JHQ3G2G3S",
+      "title": "Dresdner Nachrichten, 2. Januar 1900, Seite 1",
+      "creator": null,
+      "date": "1900-01-02",
+      "institution": "Sächsische Landesbibliothek – Staats- und Universitätsbibliothek Dresden",
+      "file": "dzp-dresdner-nachrichten-1900-01-02.jpg",
+      "mimeType": "image/jpeg",
+      "mediaRef": "78ce1334-b74e-45ad-91cb-b09546bf4d3d",
+      "downloadUrl": "https://iiif.deutsche-digitale-bibliothek.de/image/2/78ce1334-b74e-45ad-91cb-b09546bf4d3d/full/max/0/default.jpg",
+      "retrievedAt": "2026-11-22T21:02:28.615Z",
+      "metadataUrl": "https://api.deutsche-digitale-bibliothek.de/2/items/HMGDQY4PUDQJRYAEGICGG65JHQ3G2G3S/binaries",
+      "rights": {
+        "label": "Public Domain Mark 1.0",
+        "url": "http://creativecommons.org/publicdomain/mark/1.0/",
+        "credit": "Dresdner Nachrichten, 2. Januar 1900, Seite 1. Digitalisierung: Sächsische Landesbibliothek – Staats- und Universitätsbibliothek Dresden.",
+        "verified": true
+      },
+      "selection": {
+        "basis": "explicit",
+        "userCriteria": "Alle vier Motive, einschließlich CC BY-SA 4.0",
+        "permissionNote": null
+      },
+      "usage": "Vollständige erste digitalisierte Seite",
+      "region": "full",
+      "fullImageUrl": "https://iiif.deutsche-digitale-bibliothek.de/image/2/78ce1334-b74e-45ad-91cb-b09546bf4d3d/full/max/0/default.jpg",
+      "derivativeLicense": null,
+      "notes": null
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "dzp-startseite-2026-11-23.jpg",
+      "title": "Deutsches Zeitungsportal – Kopfbereich und Suche",
+      "sourceUrl": "https://www.deutsche-digitale-bibliothek.de/newspaper",
+      "capturedAt": "2026-11-23",
+      "usage": "Dokumentation der aktuellen Portaloberfläche; Ausschnitt ohne inhaltliche Retusche.",
+      "rights": {
+        "label": "Oberflächen- und Markenmaterial der Deutschen Digitalen Bibliothek; keine CC-Lizenz angegeben",
+        "url": "https://www.deutsche-digitale-bibliothek.de/content/newspaper/nutzungsbedingungen_dzp"
+      },
+      "notes": "Separat von der öffentlichen Website aufgenommen. Keine Abbildung aus privaten Referenzdateien."
+    }
+  ]
+}

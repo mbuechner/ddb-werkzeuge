@@ -1,0 +1,4 @@
+interface:
+  display_name: "DDB-Präsentation erstellen"
+  short_description: "Recherche und DDB-Folien zu einem Vortrag verbinden"
+  default_prompt: "Nutze $ddb-praesentation für einen 15-minütigen Vortrag über Industriekultur mit DDB-Bildern als Marp, PDF und PPTX."

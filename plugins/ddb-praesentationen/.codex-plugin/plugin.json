@@ -1,0 +1,17 @@
+{
+  "name": "ddb-praesentationen",
+  "version": "1.12.3",
+  "description": "Die Deutsche Digitale Bibliothek und ihre Portale durchsuchen, Quellen und Digitalisate prüfen, Bestände auswerten und auf Wunsch Präsentationen erstellen.",
+  "author": {
+    "name": "DDB-Werkzeuge",
+    "url": "https://github.com/mbuechner/ddb-werkzeuge"
+  },
+  "repository": "https://github.com/mbuechner/ddb-werkzeuge",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "DDB-Werkzeuge",
+    "shortDescription": "DDB-Recherche, Bestandsstatistik und Präsentationen im DDB-Design",
+    "developerName": "DDB-Werkzeuge",
+    "category": "Productivity"
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "DDB-Marp gestalten"
+  short_description: "DDB-Layouts anwenden und Präsentationen exportieren"
+  default_prompt: "Nutze $ddb-marp-gestalten für meine Inhalte und liefere Marp mit referenziertem DDB-Theme, PDF und PPTX."

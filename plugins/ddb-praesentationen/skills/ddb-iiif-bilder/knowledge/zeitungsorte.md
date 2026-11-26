@@ -1,0 +1,46 @@
+# Erscheinungsorte im Zeitungsportal und Normdaten aus Entity Facts
+
+Die DDB belegt, welche Erscheinungsorte zu einem Zeitungstitel gehören. Entity Facts, ein Datendienst der Deutschen Nationalbibliothek (DNB), beschreibt die verknüpften Entitäten der Gemeinsamen Normdatei (GND). Der Erscheinungsort, der Sitz der digitalisierenden Bibliothek und ein im Volltext erwähnter Ort beantworten verschiedene Fragen. [DDB-Labs-Notebook, geprüfte Fassung](https://github.com/Deutsche-Digitale-Bibliothek/ddblabs-statistics/blob/07bbd9df2adadd0ff08b2a14974640ac2a528090/statistics-dzp-title_map.ipynb) · [DNB-Feldübersicht](https://wiki.dnb.de/spaces/LINKEDDATASERVICE/pages/134055670/Entity%2BFacts%2B-%2BGesamt%C3%BCbersicht%2BJSON)
+
+## Der kurze Weg zur gesuchten Antwort
+
+| Frage | Vorgehen |
+| --- | --- |
+| Wo erschien ein bestimmter Titel? | Im Index `newspaper` den Titel mit `hasLoadedIssues:true` identifizieren. Mit seiner ZDB-ID den Helfer unten aufrufen. |
+| Welche Erscheinungsorte haben besonders viele Titel? | Im selben Titelbestand die Facette `locationUri` nach Trefferzahl sortieren. Zunächst nur die häufigsten URIs abrufen und deren Namen bei Entity Facts nachschlagen. [Die zehn häufigsten Orts-URIs](https://api.deutsche-digitale-bibliothek.de/2/search/index/newspaper/select?q=hasLoadedIssues%3Atrue&rows=0&facet=true&facet.field=locationUri&facet.sort=count&facet.limit=10&facet.mincount=1&wt=json) |
+| Welche Zeitungstitel teilen einen bestimmten Erscheinungsort? | Den exakten URI-Wert der Facette als `fq` einsetzen. Die Beispielabfrage findet Titel mit der Berliner GND-URI. Historische Ortseinheiten können eigene IDs haben. [Titel mit der Ortskennung Berlin](https://api.deutsche-digitale-bibliothek.de/2/search/index/newspaper/select?q=hasLoadedIssues%3Atrue&fq=locationUri%3A%22https%3A%2F%2Fd-nb.info%2Fgnd%2F4005728-8%22&fl=id,title,location,locationUri&rows=10&wt=json) |
+| Sind Koordinaten direkt im Titelindex verfügbar? | Fordere `locationCoordinates` zusammen mit `location` und `locationUri` an. Die DDB-API liefert vorhandene Punkte als Zeichenketten in der Reihenfolge **Breitengrad,Längengrad**. Bei mehreren Orten die Zuordnung über die Normdaten prüfen. [Titel mit Koordinaten im DDB-Index](https://api.deutsche-digitale-bibliothek.de/2/search/index/newspaper/select?q=hasLoadedIssues%3Atrue%20AND%20locationCoordinates%3A%5B*%20TO%20*%5D&fl=id%2Ctitle%2Clocation%2Clocation_fct%2ClocationUri%2ClocationCoordinates%2CmainLocationUri&rows=1&wt=json) |
+| Welche Informationen gibt es zu einer bekannten GND-ID? | Ein einzelnes Entity-Facts-Datenblatt abrufen. Seine belegten Namen, Daten, Beziehungen und Nachweise lassen sich auch unabhängig von Zeitungen nutzen. |
+
+Aus dem Ordner des Recherche-Skills, mit Node.js ab 22 und ohne zusätzliche Pakete:
+
+```sh
+node scripts/newspaper-places.mjs 124257-X
+node scripts/newspaper-places.mjs --gnd 118540238
+```
+
+Der [Abrufhelfer](../scripts/newspaper-places.mjs) nimmt auch mehrere ZDB-IDs entgegen. Er erhält die Titel- und Ortsangaben der DDB und fragt jede unterschiedliche GND-ID pro Aufruf einmal ab. Unter `counts` stehen `referencedPlaceIds` und `referencedTitlePlacePairs` für die verknüpften Kennungen bzw. Titel-Ort-Paare, unabhängig vom Erfolg des Normdatenabrufs. `mappedTitles`, `mappedPlaces` und `mappedTitlePlacePairs` zählen nur Ergebnisse mit gültigem Punkt. `coordinateMarkers` zählt unterschiedliche Koordinatenpaare. Der Titelnachweis hat die Form `https://www.deutsche-digitale-bibliothek.de/newspaper/{ZDB-ID}`. [Zeitungsmedien und Seitenlinks](newspaper-media.md)
+
+## Was Entity Facts liefert
+
+Eine bekannte GND-ID über `GET https://hub.culturegraph.org/entityfacts/{GND-ID}` mit `Accept: application/ld+json` abrufen. Zur Recherche nach einem Namen zunächst die richtige Entität identifizieren, etwa über den DDB-Personenindex. Identität, Typ und bevorzugten Namen im Datenblatt abgleichen. Die Verfügbarkeit weiterer Felder hängt vom Datensatz ab.
+
+| Entität oder Feld | Verwendbare Angaben und Nachweis |
+| --- | --- |
+| Ort (`place`) | Vorzugsname, Namensvarianten, Ortsbeziehungen, historische Angaben, Verweise etwa auf GeoNames und gegebenenfalls eine Geometrie. [Berlin](https://hub.culturegraph.org/entityfacts/4005728-8) |
+| Person (`person`), Familie (`family`) | Bei Goethe sind unter anderem Lebensdaten, Geburtsort Frankfurt am Main, Wirkungsort Weimar und Berufe belegt. Beziehungen in ihrer gelieferten Rolle wiedergeben. [Goethe](https://hub.culturegraph.org/entityfacts/118540238) · [DNB-Feldübersicht für Personen und Familien](https://wiki.dnb.de/spaces/LINKEDDATASERVICE/pages/134055670/Entity%2BFacts%2B-%2BGesamt%C3%BCbersicht%2BJSON) |
+| Körperschaft (`organisation`), Veranstaltung (`event`) | Je nach Entität Sitz, Vorgänger und Website bzw. Datum, Veranstaltungsort und Veranstalter. [Deutsche Nationalbibliothek](https://hub.culturegraph.org/entityfacts/10140798-1) · [Bibliothekartag](https://hub.culturegraph.org/entityfacts/1161350764) |
+| Quellen und Bilder | `@id` identifiziert die Entität, `sameAs` verweist auf andere Angebote. `describedBy.valid` datiert die Erzeugung der Beschreibung. `describedBy.license` gilt für die Metadaten. Für ein Bild die Angaben in `depiction` und an der Bildquelle prüfen sowie die vereinbarte Medienauswahl beachten. Das Berliner Datenblatt verzeichnet CC0 für die Beschreibung und CC BY-SA 3.0 für das verknüpfte Foto von Thomas Wolf. [Beleg](https://hub.culturegraph.org/entityfacts/4005728-8) |
+
+## Zuverlässig kartieren und zählen
+
+- Je Titel Originalwerte von `title`, `location` und `locationUri` erhalten. Für Facetten nach Ortsnamen dient `location_fct`, eine unveränderte Kopie der Ortsbezeichnung für exakte Werte. `mainLocationUri` enthält höchstens eine Ortskennung fürs Gruppieren. Für **alle** Orte eines Titels die mehrwertige `locationUri` verwenden. Bei Ortsnamen aus Entity Facts den Namen aus `preferredName` belegen. Freitextorte ohne belegte Verknüpfung bleiben als Titelangabe sichtbar. Die Listenposition allein sichert die Zuordnung unterschiedlicher Namen und URIs nicht. [Ortsfelder im Titelschema](https://dev.fiz-karlsruhe.de/stash/projects/DDB/repos/ddb-backend-solr/raw/conf/newspaper/conf/schema.xml)
+- Für einen Kartenpunkt **aus Entity Facts** muss das Ortsdatenblatt `location.geometry.type = Point` und zwei gültige Koordinaten liefern. Die DNB liefert teils Zahlen als Zeichenketten. GeoJSON verwendet **Längengrad, Breitengrad**, Folium bzw. Leaflet für Marker **Breitengrad, Längengrad**. Fehlende Koordinaten, Flächengeometrien und fehlgeschlagene Abrufe getrennt ausweisen. Bei einem direkt aus `locationCoordinates` übernommenen Punkt ist der DDB-Titeldatensatz die Koordinatenquelle.
+- Jeden Titel anhand seiner ZDB-ID, jeden normierten Ort anhand seiner GND-ID zählen. Ein Titel kann mehrere Erscheinungsorte haben. Zwei GND-Entitäten können dieselben Koordinaten besitzen. Eine Karte darf sie für die Anzeige bündeln, muss für ihre Statistik aber Titel, Ortsentitäten, Titel-Ort-Zuordnungen und sichtbare Marker auseinanderhalten. Historische Namen und Orte außerhalb Deutschlands beibehalten. Heutige Landesgrenzen und ein Ortspunkt belegen weder historische Zugehörigkeit noch die Adresse einer Redaktion.
+- Für eine ausdrücklich gewünschte Gesamtkarte liefert `newspaper/select` mit `q=hasLoadedIssues:true`, `fl=id,title,location,locationUri`, `sort=id asc` und `cursorMark=*` die erste Seite. `nextCursorMark` als nächsten Cursor senden, bis er gleich bleibt. Teilantworten prüfen. Orts-IDs vor dem Anreichern zusammenführen, Abfragen mit begrenzter Parallelität ausführen und bereits geprüfte Datenblätter bei wiederkehrenden Auswertungen mit Abrufstand wiederverwenden. Vorübergehende Netzfehler separat behandeln. Für regelmäßige große Analysen stellt die DNB auch einen Gesamtabzug als komprimiertes NDJSON bereit. [DNB-Open-Data-Verzeichnis](https://data.dnb.de/opendata/)
+
+## Gegenprobe vom 24. November 2026
+
+Von **3.239** Titeln mit geladenen Ausgaben hatten **3.028** mindestens einen Wert in `locationUri`. Das ist die Abdeckung mit Ortsverweisen. Die Zahl der Titel mit brauchbarem Kartenpunkt erfordert zusätzlich die Prüfung der Geometrien. Das gespeicherte Notebook zeigte nach 1.189 bearbeiteten Ortsverweisen null Marker. Sein Fehlerpfad liefert für verschiedene Ausnahmen denselben leeren Wert. Die Ursache des damaligen Ergebnisses bleibt offen. [Alle Portaltitel](https://api.deutsche-digitale-bibliothek.de/2/search/index/newspaper/select?q=hasLoadedIssues%3Atrue&rows=0&wt=json) · [Davon mit Ortsverweis](https://api.deutsche-digitale-bibliothek.de/2/search/index/newspaper/select?q=hasLoadedIssues%3Atrue&fq=locationUri%3A%5B*%20TO%20*%5D&rows=0&wt=json)
+
+**Punch** zeigt den Unterschied an einem Titel. Die DDB nennt London und Bletchley. London hat einen gültigen Punkt mit Länge −0,125740° und Breite 51,508530°. Bletchley hat ein eigenes Ortsdatenblatt, bei der Prüfung ohne Geometrie. Das ergibt einen Titel, zwei belegte Ortsverweise und einen darstellbaren Punkt. [Titel im Zeitungsportal](https://www.deutsche-digitale-bibliothek.de/newspaper/124257-X) · [London](https://hub.culturegraph.org/entityfacts/4074335-4) · [Bletchley](https://hub.culturegraph.org/entityfacts/144956-4)

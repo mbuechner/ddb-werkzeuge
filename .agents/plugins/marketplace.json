@@ -1,0 +1,12 @@
+{
+  "name": "ddb-marp-theme",
+  "interface": { "displayName": "DDB-Werkzeuge" },
+  "plugins": [
+    {
+      "name": "ddb-praesentationen",
+      "source": { "source": "local", "path": "./plugins/ddb-praesentationen" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

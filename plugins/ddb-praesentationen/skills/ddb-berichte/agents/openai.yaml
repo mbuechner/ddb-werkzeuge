@@ -1,0 +1,4 @@
+interface:
+  display_name: "DDB-Berichte erarbeiten"
+  short_description: "Portalberichte ausschließlich aus DDB-API-Daten erstellen"
+  default_prompt: "Nutze $ddb-berichte für einen kurzen Leitungsbericht zum letzten abgeschlossenen Quartal. Welche Bestände haben sich laut DDB-API verändert? Verlinke die Abfragen direkt bei den Ergebnissen."

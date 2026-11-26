@@ -1,0 +1,39 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ddb-praesentationen",
+  "version": "1.12.3",
+  "description": "Die Deutsche Digitale Bibliothek und ihre Portale durchsuchen, Quellen und Digitalisate prüfen, Bestände auswerten und auf Wunsch Präsentationen erstellen.",
+  "author": {
+    "name": "DDB-Werkzeuge",
+    "url": "https://github.com/mbuechner/ddb-werkzeuge"
+  },
+  "repository": "https://github.com/mbuechner/ddb-werkzeuge",
+  "homepage": "https://github.com/mbuechner/ddb-werkzeuge#die-ddb-mit-ki-nutzen",
+  "keywords": [
+    "ddb",
+    "recherche",
+    "zeitungsportal",
+    "normdaten",
+    "iiif",
+    "marp",
+    "praesentationen",
+    "kulturerbe"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "DDB-Werkzeuge",
+        "shortDescription": "DDB-Recherche, Bestandsstatistik und Präsentationen im DDB-Design",
+        "longDescription": "Recherchiere in der Deutschen Digitalen Bibliothek und ihren Portalen. Beantworte Anfragen mit Quellen, finde Objekte und Digitalisate für die Redaktion und werte Bestände für Statistiken aus. Auf Wunsch entstehen Präsentationen als Marp, PDF und bearbeitbare PowerPoint. Unabhängiges Projekt.",
+        "developerName": "DDB-Werkzeuge",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Entwirf eine Antwort auf eine Publikumsanfrage zu einem Digitalisat. Prüfe am beigefügten Objektlink, was online lesbar ist und wo die Person eine Kopie anfragen kann.",
+          "Welche Datenpartner hatten in der letzten abgeschlossenen Woche die meisten aktualisierten DDB-Objekte? Nenne Zeitraum, Zahlen und Quellen.",
+          "Erstelle für neue Mitarbeitende einen Vortrag über die DDB mit zwei belegten Objektbeispielen. Liefere Marp im roten DDB-Design, PDF und bearbeitbare PowerPoint."
+        ],
+        "brandColor": "#A5003B"
+      }
+    }
+  }
+}

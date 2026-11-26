@@ -1,0 +1,15 @@
+* text=auto
+*.md text eol=lf whitespace=-blank-at-eol
+*.css text eol=lf
+*.mjs text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.txt text eol=lf
+*.svg -text whitespace=-blank-at-eol
+*.woff2 binary
+*.jpg binary
+*.png binary
+*.pdf binary
+*.zip binary

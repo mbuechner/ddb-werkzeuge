@@ -1,0 +1,77 @@
+[
+  {
+    "file": "ddb-atelierportraet.jpg",
+    "title": "Porträt einer jungen Frau, aufgenommen im Photographisches Atelier von Wilhelm Loeber in Dresden-Neustadt, Hauptstraße 19",
+    "source": "https://www.deutsche-digitale-bibliothek.de/item/TE32YZC25DTB4PLWDAPZMKAMV4QEDZD4",
+    "partner": "http://www.deutschefotothek.de/documents/obj/90105342",
+    "provider": "Deutsche Fotothek",
+    "image": "https://api.deutsche-digitale-bibliothek.de/binary/1873e056-8d63-492b-ba31-af631ffeefeb",
+    "rights": "Public Domain Mark 1.0",
+    "rights_url": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "retrieved": "2026-11-18",
+    "metadata_source": "https://api.deutsche-digitale-bibliothek.de/2/items/TE32YZC25DTB4PLWDAPZMKAMV4QEDZD4/view"
+  },
+  {
+    "file": "ddb-hermelin.jpg",
+    "title": "Großes Wiesel oder Hermelin (Mustela erminea L.) an einer Mauer (zahmes Tier)",
+    "source": "https://www.deutsche-digitale-bibliothek.de/item/QX6YILOZM724PLZW7NXGB5DZQZAVO5AX",
+    "partner": "http://www.deutschefotothek.de/documents/obj/90071415",
+    "provider": "Deutsche Fotothek",
+    "image": "https://api.deutsche-digitale-bibliothek.de/binary/d8be937e-8150-4c28-816c-d56c3b9249eb",
+    "rights": "Public Domain Mark 1.0",
+    "rights_url": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "retrieved": "2026-11-18",
+    "metadata_source": "https://api.deutsche-digitale-bibliothek.de/2/items/QX6YILOZM724PLZW7NXGB5DZQZAVO5AX/view"
+  },
+  {
+    "file": "ddb-goerlitzer-bahnhof.jpg",
+    "title": "Ansichtskarte Görlitzer Bahnhof und Spreewaldplatz",
+    "source": "https://www.deutsche-digitale-bibliothek.de/item/GQOEC6IRJJMDTBLD6KY7IGKQOGSXTSBH",
+    "partner": "https://berlin.museum-digital.de/object/133859",
+    "provider": "FHXB Friedrichshain-Kreuzberg Museum",
+    "image": "https://api.deutsche-digitale-bibliothek.de/binary/06fe78f7-5517-45a3-a90c-221b8f7bce30",
+    "rights": "Public Domain Mark 1.0",
+    "rights_url": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "retrieved": "2026-11-18",
+    "metadata_source": "https://api.deutsche-digitale-bibliothek.de/2/items/GQOEC6IRJJMDTBLD6KY7IGKQOGSXTSBH/view"
+  },
+  {
+    "file": "ddb-mosson-tulpen.jpg",
+    "title": "Blumenstillleben mit Tulpen",
+    "source": "https://www.deutsche-digitale-bibliothek.de/item/AXAEMZN4IG24REIA2AURHM6KY7QYAO2P",
+    "partner": "https://id.smb.museum/object/967468",
+    "provider": "Neue Nationalgalerie",
+    "image": "https://api.deutsche-digitale-bibliothek.de/binary/5e5b4587-42c6-42ba-a1d0-3fac59f6a9e8",
+    "rights": "Public Domain Mark 1.0",
+    "rights_url": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "credit": "Fotograf*in: Andres Kilger",
+    "retrieved": "2026-11-18",
+    "metadata_source": "https://api.deutsche-digitale-bibliothek.de/2/items/AXAEMZN4IG24REIA2AURHM6KY7QYAO2P/view"
+  },
+  {
+    "file": "ddb-blossfeldt-wolfsmilch.jpg",
+    "title": "Blütenstand der Sonnwend-Wolfsmilch (Euphorbia helioscopia). Negativretusche von Karl Blossfeldt",
+    "source": "https://www.deutsche-digitale-bibliothek.de/item/LNAPALC3SND4NASOCJDRHNQCN45D5NK3",
+    "partner": "http://www.deutschefotothek.de/documents/obj/87706957",
+    "provider": "Deutsche Fotothek",
+    "image": "https://api.deutsche-digitale-bibliothek.de/binary/c4e105fa-640d-438a-8c3f-9cb2c675757b",
+    "rights": "Public Domain Mark 1.0",
+    "rights_url": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "credit": null,
+    "retrieved": "2026-11-18",
+    "metadata_source": "https://api.deutsche-digitale-bibliothek.de/2/items/LNAPALC3SND4NASOCJDRHNQCN45D5NK3/view"
+  },
+  {
+    "file": "ddb-krause-seestueck.jpg",
+    "title": "Seestück",
+    "source": "https://www.deutsche-digitale-bibliothek.de/item/2UCAYAMRNDVPIHTOWFCLWUWUUVJ2EDRF",
+    "partner": "https://onlinekatalog.kunsthalle-bremen.de/DE-MUS-027614/object/551",
+    "provider": "Kunsthalle Bremen - Der Kunstverein in Bremen",
+    "image": "https://api.deutsche-digitale-bibliothek.de/binary/14d063a3-ed65-4e77-9363-f9e745b780fb",
+    "rights": "Public Domain Mark 1.0",
+    "rights_url": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "credit": null,
+    "retrieved": "2026-11-18",
+    "metadata_source": "https://api.deutsche-digitale-bibliothek.de/2/items/2UCAYAMRNDVPIHTOWFCLWUWUUVJ2EDRF/view"
+  }
+]

@@ -1,0 +1,4 @@
+interface:
+  display_name: "DDB-Recherche und Medienabruf"
+  short_description: "Objekte, Medien, Zeitungen und Bestandszahlen recherchieren"
+  default_prompt: "Nutze $ddb-iiif-bilder und finde historische Schulwandbilder mit Originaltiteln, Portal-Links und Rechtehinweisen."

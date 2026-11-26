@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "file": "ddb-stiftsbrief.jpg",
+      "objectId": "RS4GGB7MCJMSLWGN2LEG7FT7RIUUIJJ7",
+      "title": "Stiftsbrief: Urkunde mit Siegeln",
+      "portalUrl": "https://www.deutsche-digitale-bibliothek.de/item/RS4GGB7MCJMSLWGN2LEG7FT7RIUUIJJ7",
+      "institution": "Ruprecht-Karls-Universität Heidelberg. Universitätsbibliothek",
+      "credit": "Digitalisierung: Universitätsbibliothek Heidelberg",
+      "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "mediaRef": "2edc6162-f281-4e1e-8e11-f988e3c492c6",
+      "downloadUrl": "https://iiif.deutsche-digitale-bibliothek.de/image/2/2edc6162-f281-4e1e-8e11-f988e3c492c6/full/max/0/default.jpg",
+      "modification": "Vollständige Abbildung; auf Folien proportional eingepasst.",
+      "approvedByUser": "2026-11-22",
+      "retrievedAt": "2026-11-22"
+    },
+    {
+      "file": "ddb-urkunde-tuebingen.jpg",
+      "objectId": "J6AOMCGZMIXVC55QQHNHY3UXKE6ITS2Q",
+      "title": "Urkunde (mit verpackten Siegeln)",
+      "portalUrl": "https://www.deutsche-digitale-bibliothek.de/item/J6AOMCGZMIXVC55QQHNHY3UXKE6ITS2Q",
+      "institution": "Eberhard Karls Universität Tübingen. Universitätsbibliothek",
+      "credit": "Digitalisierung: Tübingen UB",
+      "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "mediaRef": "65023b7d-99b3-4a66-a571-d3fd13c30262",
+      "downloadUrl": "https://iiif.deutsche-digitale-bibliothek.de/image/2/65023b7d-99b3-4a66-a571-d3fd13c30262/full/max/0/default.jpg",
+      "modification": "Vollständige Abbildung; auf Folien proportional eingepasst.",
+      "approvedByUser": "2026-11-22",
+      "retrievedAt": "2026-11-22"
+    },
+    {
+      "file": "ddb-malangan-vogel.jpg",
+      "objectId": "QJUBQDFQJYOVGMD5H5O3FTA7PKYHM5N5",
+      "title": "Malangan-Schnitzerei eines Vogels",
+      "portalUrl": "https://www.deutsche-digitale-bibliothek.de/item/QJUBQDFQJYOVGMD5H5O3FTA7PKYHM5N5",
+      "institution": "Museen Freiburg",
+      "credit": "Fotograf*in: Axel Killian / Rechtewahrnehmung: Städtische Museen Freiburg",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "mediaRef": "78438d13-bfa8-4b50-b63d-de9b88d9fb30",
+      "downloadUrl": "https://iiif.deutsche-digitale-bibliothek.de/image/2/78438d13-bfa8-4b50-b63d-de9b88d9fb30/full/max/0/default.jpg",
+      "modification": "Vollständige Abbildung; auf Folien proportional eingepasst.",
+      "approvedByUser": "2026-11-22",
+      "retrievedAt": "2026-11-22"
+    },
+    {
+      "file": "ddb-trommel.jpg",
+      "objectId": "IDWPMTOR743HVO4CK7PP5MPZJ22EDBLO",
+      "title": "Trommel",
+      "portalUrl": "https://www.deutsche-digitale-bibliothek.de/item/IDWPMTOR743HVO4CK7PP5MPZJ22EDBLO",
+      "institution": "Museen Freiburg",
+      "credit": "Fotograf*in: Axel Killian / Rechtewahrnehmung: Städtische Museen Freiburg",
+      "licenseUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "mediaRef": "7aeb74c9-7c2b-4ec0-ae32-55418168c4cd",
+      "downloadUrl": "https://iiif.deutsche-digitale-bibliothek.de/image/2/7aeb74c9-7c2b-4ec0-ae32-55418168c4cd/full/max/0/default.jpg",
+      "modification": "Vollständige Abbildung; auf Folien proportional eingepasst.",
+      "approvedByUser": "2026-11-22",
+      "retrievedAt": "2026-11-22"
+    },
+    {
+      "file": "ddb-sternkarte-berlin.jpg",
+      "objectId": "DH5IH3O6LVGYZDHLLB3CNPLWV72HGLQ7",
+      "title": "[Sternkarte.]",
+      "portalUrl": "https://www.deutsche-digitale-bibliothek.de/item/DH5IH3O6LVGYZDHLLB3CNPLWV72HGLQ7",
+      "institution": "Staatsbibliothek zu Berlin - Preußischer Kulturbesitz",
+      "credit": "Digitalisierung: Staatsbibliothek zu Berlin - Preußischer Kulturbesitz, Germany",
+      "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "mediaRef": "a32e21d4-d131-46d7-970a-965972951a76",
+      "downloadUrl": "https://iiif.deutsche-digitale-bibliothek.de/image/2/a32e21d4-d131-46d7-970a-965972951a76/full/max/0/default.jpg",
+      "modification": "Vollständiges bereitgestelltes Digitalisat, proportional eingepasst.",
+      "approvedByUser": "2026-11-22",
+      "retrievedAt": "2026-11-22"
+    },
+    {
+      "file": "ddb-sternkarte-dresden.jpg",
+      "objectId": "GASNTS5HMD6RDZZ44GKBIWDGP3MYBNDM",
+      "title": "[Sternkarte]",
+      "portalUrl": "https://www.deutsche-digitale-bibliothek.de/item/GASNTS5HMD6RDZZ44GKBIWDGP3MYBNDM",
+      "institution": "Sächsische Landesbibliothek - Staats- und Universitätsbibliothek Dresden",
+      "credit": "Digitalisierung: Dresden SLUB, ZB",
+      "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "mediaRef": "2864fa10-89cc-4519-8dcb-62f2fc831591",
+      "downloadUrl": "https://iiif.deutsche-digitale-bibliothek.de/image/2/2864fa10-89cc-4519-8dcb-62f2fc831591/full/max/0/default.jpg",
+      "modification": "Vollständiges bereitgestelltes Digitalisat, proportional eingepasst.",
+      "approvedByUser": "2026-11-22",
+      "retrievedAt": "2026-11-22"
+    },
+    {
+      "file": "ddb-wunderkammer.jpg",
+      "objectId": "Q2J4SFIBCVKUCQY53UYT7BJ2BGOOBG76",
+      "title": "Wunderkammer",
+      "portalUrl": "https://www.deutsche-digitale-bibliothek.de/item/Q2J4SFIBCVKUCQY53UYT7BJ2BGOOBG76",
+      "institution": "Deutsches Dokumentationszentrum für Kunstgeschichte - Bildarchiv Foto Marburg",
+      "credit": "Rechtewahrnehmung: Deutsches Dokumentationszentrum für Kunstgeschichte – Bildarchiv Foto Marburg",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/4.0/",
+      "mediaRef": "42391a92-648f-49e7-b22b-9d117338b460",
+      "downloadUrl": "https://iiif.deutsche-digitale-bibliothek.de/image/2/42391a92-648f-49e7-b22b-9d117338b460/full/max/0/default.jpg",
+      "modification": "Quelldatei unverändert; Folienansicht beschnitten und mit Textverlauf überlagert. Bearbeitete Bildfassung unter CC BY-SA 4.0.",
+      "approvedByUser": "2026-11-22",
+      "retrievedAt": "2026-11-22"
+    }
+  ]
+}
