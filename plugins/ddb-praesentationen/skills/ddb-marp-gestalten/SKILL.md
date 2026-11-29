@@ -1,11 +1,20 @@
 ---
 name: ddb-marp-gestalten
-description: Erstelle oder überarbeite Marp-Folien mit dem referenzierten DDB-Theme ddb-rot, ddb-blau, ddb-pro, ddb-gruen oder ddb-aqua. Liefere Marp-Markdown, PDF und bearbeitbare PPTX mit den mitgelieferten Layouts, Schriften und Logos und prüfe die Exporte.
+description: DDB-Marp-Folien gestalten und exportieren. Use when applying a DDB theme or editing slides. Prüft Layout, PDF und bearbeitbare PowerPoint.
+metadata:
+  author: DDB-Werkzeuge
+  tags: [marp, foliengestaltung, powerpoint]
 ---
 
 # DDB-Marp gestalten
 
-## Gestaltungsgrundlage laden
+## Purpose – DDB-Folien gestalten und exportieren
+
+Setze eine Gliederung oder ein vorhandenes Marp-Deck im Design des gewünschten DDB-Portals um. Liefere das Markdown mit seinem Theme, eine PDF für die Ansicht und eine PowerPoint-Datei, in der sich Texte, Bilder und Tabellen einzeln bearbeiten lassen.
+
+## Prerequisites – Theme und Exportumgebung
+
+Arbeite in einem eigenen Ausgabeordner. Für die Exporte brauchst du Node.js ab 22.12, npm und Chrome, Chromium oder Edge. Markendateien, Beispiele und Exporthelfer sind im Plug-in enthalten.
 
 Lies die [Layoutanleitung](../../assets/docs/layouts.md) und die [Gestaltungsgrundlage](../../assets/docs/gestaltung-und-quellen.md). Der Online-Styleguide hat Vorrang; seine Umsetzung ist im Theme enthalten. Wähle passend zur Marke: [ddb-rot](../../assets/marp/ddb-rot.css) für DDB, [ddb-blau](../../assets/marp/ddb-blau.css) für Zeitungsportal, [ddb-pro](../../assets/marp/ddb-pro.css) für DDBpro, [ddb-gruen](../../assets/marp/ddb-gruen.css) für Archivportal-D oder [ddb-aqua](../../assets/marp/ddb-aqua.css) für Sammlungsgut aus kolonialen Kontexten, sofern der Nutzer nichts anderes vorgibt. Kopiere die passende CSS in den Ausgabeordner. Alle Themes teilen Layouts; nur Farben und Logo wechseln. Das [Zeitungsportal-Beispiel](../../assets/examples/zpd/zpd.md) zeigt Blau. Lade die fast 1 MB große CSS mit eingebetteten Schriften und Logos nicht vollständig als Prompttext.
 
@@ -38,9 +47,9 @@ themeSet: ./ddb-rot.css
 html: true
 ```
 
-Für VS Code außerdem `.vscode/settings.json` mit `markdown.marp.themes: ["./ddb-rot.css"]` und `markdown.marp.html: "all"` liefern; vorhandene Einstellungen ergänzen und erhalten. Damit ist das Theme in beiden Umgebungen tatsächlich registriert. Für zentrale Nutzung kann die VS-Code-Themereferenz nach erfolgreicher Veröffentlichung auf `https://mbuechner.github.io/ddb-werkzeuge/ddb-rot.css` zeigen. CLI-Exporte verwenden die lokale CSS-Kopie desselben Standes. Eine URL allein in `theme:` funktioniert nicht.
+Für VS Code außerdem `.vscode/settings.json` mit `markdown.marp.themes: ["./ddb-rot.css"]` und `markdown.marp.html: "all"` liefern; vorhandene Einstellungen ergänzen und erhalten. Damit ist das Theme in beiden Umgebungen tatsächlich registriert. Für zentrale Nutzung kann die VS-Code-Themereferenz auf `https://mbuechner.github.io/ddb-werkzeuge/ddb-rot.css` zeigen. CLI-Exporte verwenden die lokale CSS-Kopie desselben Standes. Eine URL allein in `theme:` funktioniert nicht.
 
-**Immer Marp, PDF und bearbeitbare PPTX erstellen**, sofern der Nutzer nicht ausdrücklich weniger verlangt. Für beide Exporte den vollständigen Ordner `../../assets/export/` relativ zu dieser Skill-Datei nach `export/` im Ausgabeordner kopieren. Seine [Paketdefinition](../../assets/export/package.json) und Sperrdatei legen die geprüften Abhängigkeiten fest. Für die Installation in der Arbeitskopie werden Node.js ab 22.12 und npm benötigt. Für den Export Chrome, Chromium oder Edge verwenden. Bei abweichender Installation `CHROME_PATH` setzen. Die folgenden Befehle im Ausgabeordner ausführen. Die Marp-Pfade sind relativ zum Unterordner `export/`.
+**Immer Marp, PDF und bearbeitbare PPTX erstellen**, sofern der Nutzer nicht ausdrücklich weniger verlangt. Für beide Exporte den vollständigen Ordner `../../assets/export/` relativ zu dieser Skill-Datei nach `export/` im Ausgabeordner kopieren. Seine [Paketdefinition](../../assets/export/package.json) und Sperrdatei legen die geprüften Abhängigkeiten fest. Die folgenden Befehle im Ausgabeordner ausführen. Die Marp-Pfade sind relativ zum Unterordner `export/`.
 
 ```sh
 npm ci --prefix export
@@ -52,7 +61,17 @@ node export/scripts/export-pptx.mjs presentation.md --theme ./ddb-rot.css --outp
 
 Der Helfer erzeugt echte Textfelder, Linien, Farbflächen und Verläufe aus dem Marp-Layout. Fotos sind einzelne Bildobjekte; wiederkehrende Markenbestandteile liegen überwiegend im Master und den Layouts. Jede PPTX enthält einen DDB-Folienmaster mit 38 wiederverwendbaren Layouts und nativen Text-, Bild- beziehungsweise Tabellenplatzhaltern. Neue Folien lassen sich über **Start → Neue Folie → DDB · …** einfügen. Inter wird vollständig eingebettet. Quellenlinks bleiben anklickbar, Kommentare werden als Sprechernotizen übernommen. Zusammengehörige Absätze, Listen und Spalten stehen in gemeinsamen Textfeldern mit unterschiedlich formatierten Textabschnitten und automatischem Umbruch; exportierte Markdown-Tabellen sind native Office-Tabellen mit bearbeitbaren Zellen, Zeilen und Spalten. Formatierung und Links innerhalb der Zellen bleiben erhalten. Verbundene HTML-Zellen vor dem Export aufteilen; keine Tabellen aus einzelnen Textformen nachbauen. Neue Layoutfolien verwenden zusammenhängende Platzhalter. Ein Layoutwechsel formatiert exportierte Marp-Textfelder nicht automatisch neu. Änderungen in PowerPoint werden nicht ins Markdown zurückgeführt. [PowerPoint-Anleitung](../../assets/docs/powerpoint.md).
 
-Marps gewöhnlicher `--pptx`-Export und der VS-Code-Export liefern Folienbilder und erfüllen diese Anforderung nicht. `--pptx-editable` ist für das DDB-Theme wegen Layoutfehlern ebenfalls nicht der Standard. Bei einem Fehler den DDB-Helfer reparieren oder den fehlenden bearbeitbaren Export ausdrücklich benennen; nicht unbemerkt auf Folienbilder wechseln. Beliebige zusätzliche HTML-/CSS-Effekte sind nicht abgedeckt: die vorgesehenen DDB-Layouts verwenden und jeden Export prüfen.
+## Limitations – Layouttreue und Bearbeitbarkeit
+
+Marps gewöhnlicher `--pptx`-Export und der VS-Code-Export liefern Folienbilder. Mit `--pptx-editable` können im DDB-Theme Layoutfehler entstehen. Verwende für die bearbeitbare Datei den DDB-Helfer. Er unterstützt die vorgesehenen DDB-Layouts. Prüfe zusätzliche HTML- oder CSS-Effekte am Export, bevor du sie im ganzen Deck verwendest.
+
+## Troubleshooting – Exportfehler beheben
+
+| Meldung oder Symptom | Nächster Schritt |
+| --- | --- |
+| `Error: Chrome oder Edge wird benötigt.` | Setze `CHROME_PATH` auf die ausführbare Datei des installierten Browsers und starte den PPTX-Export erneut. |
+| Die PowerPoint-Tabelle meldet verbundene Zellen oder unterschiedlich viele Zellen pro Zeile. | Löse `rowspan` und `colspan` im Quelltext auf. Prüfe jede Zeile auf die Spaltenzahl der Kopfzeile und exportiere erneut. |
+| Das PDF zeigt das falsche Logo oder die Standardschrift. | Gleiche den Theme-Namen im Frontmatter mit der ausgewählten CSS-Datei und dem Pfad im Exportbefehl ab. Rendere erneut und vergleiche die Titelfolie mit dem Markenbeispiel. |
 
 ## Prüfen und liefern
 

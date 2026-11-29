@@ -2,7 +2,7 @@
 
 Das Theme kann ohne Klonen dieses Projekts verwendet werden. Jede Theme-CSS enthält alle benötigten Schriften und Logos. `ddb-rot`, `ddb-blau`, `ddb-pro`, `ddb-gruen` und `ddb-aqua` verwenden dieselben Layoutklassen. Eigene Fotos gehören weiterhin zum jeweiligen Vortrag.
 
-**Die URLs werden nach der ersten erfolgreichen Pages-Veröffentlichung des Repositorys `mbuechner/ddb-werkzeuge` erreichbar.** Maßgeblich ist die unter **Settings → Pages** angezeigte Adresse. Bei einer später eingerichteten eigenen Domain oder bei einem Fork die Basisadresse entsprechend anpassen.
+Die folgenden Adressen führen zu den veröffentlichten Dateien. Wer die Themes über einen Fork oder eine eigene Domain bereitstellt, setzt die dort unter **Settings → Pages** angezeigte Basisadresse ein.
 
 Der Workflow veröffentlicht unter dieser Basisadresse:
 
@@ -172,7 +172,7 @@ Die GitHub-Pages-Adresse `…/ddb-rot.css` enthält den jeweils erfolgreich ver�
 Für einen festen Stand kann die im Repository gespeicherte CSS-Datei über einen Release-Tag oder eine vollständige Commit-ID bezogen werden, zum Beispiel:
 
 ```text
-https://raw.githubusercontent.com/mbuechner/ddb-werkzeuge/v3.0.0/marp/ddb-rot.css
+https://raw.githubusercontent.com/mbuechner/ddb-werkzeuge/v0.0.2/marp/ddb-rot.css
 https://raw.githubusercontent.com/mbuechner/ddb-werkzeuge/COMMIT-ID/marp/ddb-rot.css
 ```
 

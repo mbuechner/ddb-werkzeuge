@@ -56,7 +56,7 @@ Die mitgelieferte `.marprc.yml` registriert alle fünf Themes und aktiviert HTML
 
 Jede erzeugte PPTX enthält außerdem einen DDB-Folienmaster mit 38 wiederverwendbaren Layouts. In PowerPoint **Start → Neue Folie** aufklappen, **DDB · Basis · …**, **DDB · Bilder · …** oder eine andere Gruppe wählen und die Platzhalter ausfüllen. Die großen Textflächen haben vorbereitete Listenebenen und automatische Einpassung bei Überlauf. Unter **Ansicht → Folienmaster** die gemeinsame Gestaltung anpassen. Exportierte Marp-Texte bleiben freie Textfelder; neue Folien verwenden zusammenhängende Platzhalter.
 
-Alternativ zur ZIP-Datei kann nach der Veröffentlichung auch nur die zentrale CSS-Datei verwendet werden. Die [Einbindungsanleitung](einbinden.md) dokumentiert die URL-Registrierung in VS Code und den direkten Download für die CLI. Ein Klon des Template-Projekts ist für beide Varianten nicht nötig.
+Wer nur das Theme braucht, kann die zentrale CSS-Datei direkt einbinden. Die [Einbindungsanleitung](einbinden.md) dokumentiert die URL-Registrierung in VS Code und den direkten Download für die CLI. Ein Klon des Template-Projekts ist für beide Varianten nicht nötig.
 
 ## Gestaltung und Rechte
 

@@ -52,7 +52,7 @@ theme: ddb-rot
 ---
 ```
 
-Nach dem ersten Pages-Deployment liegen Themes, Vorlagen und Beispiele auf der [Downloadseite](https://mbuechner.github.io/ddb-werkzeuge/). Die zentrale CSS-Adresse für Rot ist `https://mbuechner.github.io/ddb-werkzeuge/ddb-rot.css`. Für eine feste Version enthalten die [GitHub Releases](https://github.com/mbuechner/ddb-werkzeuge/releases) ab dem ersten Versions-Tag die ZIPs mit SHA-256-Prüfsummen. [Theme einbinden](docs/einbinden.md)
+Themes, Vorlagen und Beispiele findest du auf der [Downloadseite](https://mbuechner.github.io/ddb-werkzeuge/). Die zentrale CSS-Adresse für Rot ist `https://mbuechner.github.io/ddb-werkzeuge/ddb-rot.css`. Die drei ZIPs mit SHA-256-Prüfsummen findest du im [aktuellen Release](https://github.com/mbuechner/ddb-werkzeuge/releases/latest). [Theme einbinden](docs/einbinden.md)
 
 ## Orientierung im Repository
 

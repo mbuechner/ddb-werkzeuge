@@ -120,6 +120,15 @@ Dies ist ein Schema-Ausschnitt, kein verwendbarer Bildnachweis. `verified` best�
 
 ## Prüfumfang
 
+Für die fünf ausgelieferten Skills den lokalen SkillEvaluator aus der Projektwurzel aufrufen:
+
+```sh
+skillevaluator harness-check plugins/ddb-praesentationen/skills --verbose
+skillevaluator quality-check plugins/ddb-praesentationen/skills --min-score 95
+```
+
+Die Qualitätsschwelle gilt für jeden einzelnen Skill. Einen Einzelbericht erhältst du, indem du den Skillnamen an den Pfad anhängst, zum Beispiel `plugins/ddb-praesentationen/skills/ddb-berichte`. Im Harness-Bericht bezeichnet `catalog` den geprüften Ordner. Ein Pfad unter `.cache` kann auf eine ältere Prüffassung zeigen.
+
 Live-Prüfung am 22. November 2026: Beide im gelieferten Skill genannten Objekt-IDs wurden frisch aufgelöst. Bildabrufe mit `full/full` und `full/max` lieferten JPEGs; ein begrenzter Abruf des 3D-Modells lieferte `model/gltf-binary` mit HTTP 206. Die temporären Prüfbilder sind nicht Teil des Plug-ins und wurden nach der Prüfung entfernt. Diese technische Prüfung ist keine Freigabe der Medien zur Nutzung.
 
 Am 25. November 2026 wurden die zwölf XML-Dateien aus dem Repository `ddb-backend-solr` geprüft und ausgewählte Suchmuster mit der DDB-API abgeglichen. Für Zeitungsvolltext, Archivsignaturen und Personen mit bekanntem Wirkungsort enthält der Skill direkt ausführbare Beispiele. [Schemata, Konfigurationen und Suchbeispiele](../plugins/ddb-praesentationen/skills/ddb-iiif-bilder/knowledge/api-search.md)

@@ -35,7 +35,7 @@ Der Entwurf antwortet in der Sprache der Anfrage. Ist das Gesuchte zugänglich, 
 2. Der KI Zugriff auf diesen Ordner geben, etwa als Arbeitsverzeichnis oder über den Dateiimport ihrer Anwendung.
 3. Beginne mit „Lies im bereitgestellten Paket zuerst `skills/ddb-nutzen/SKILL.md`.“ Stelle anschließend deine Frage. Lass die Unterordner `skills/` und `assets/` im Paket zusammen.
 
-Die Arbeitsanleitungen sind offene Markdown-Dateien. Eine KI mit Webzugriff kann die öffentliche DDB-API direkt abfragen. Die mitgelieferten Recherchehelfer brauchen zusätzlich eine Umgebung zum Ausführen von Code. Nach der Veröffentlichung kannst du der KI auch den [allgemeinen Einstieg im GitHub-Repository](https://github.com/mbuechner/ddb-werkzeuge/blob/HEAD/plugins/ddb-praesentationen/skills/ddb-nutzen/SKILL.md) nennen.
+Die Arbeitsanleitungen sind offene Markdown-Dateien. Eine KI mit Webzugriff kann die öffentliche DDB-API direkt abfragen. Die mitgelieferten Recherchehelfer brauchen zusätzlich eine Umgebung zum Ausführen von Code. Du kannst der KI direkt den [allgemeinen Einstieg im GitHub-Repository](https://github.com/mbuechner/ddb-werkzeuge/blob/HEAD/plugins/ddb-praesentationen/skills/ddb-nutzen/SKILL.md) nennen.
 
 ## Als Plug-in installieren
 
@@ -53,7 +53,7 @@ Für den lokalen Katalog in Codex:
    Unter Windows beispielsweise `"D:\KI\ddb-plugin"`. Nicht auf die ZIP-Datei oder den Unterordner `.agents/` zeigen.
 3. Den Client gegebenenfalls neu starten, im registrierten Katalog **DDB-Werkzeuge** installieren und einen neuen Chat öffnen. Die technische Paketkennung lautet weiterhin `ddb-praesentationen`.
 
-Nach der Veröffentlichung des Repositorys kann der Katalog direkt registriert werden:
+Der folgende Befehl registriert den öffentlichen Katalog.
 
 ```sh
 codex plugin marketplace add mbuechner/ddb-werkzeuge --ref main

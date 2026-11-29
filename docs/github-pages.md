@@ -1,6 +1,6 @@
 # GitHub Actions und Veröffentlichung
 
-Das Repository [mbuechner/ddb-werkzeuge](https://github.com/mbuechner/ddb-werkzeuge) hat Workflows für Prüfungen, GitHub Pages und [versionierte Downloads](#versionierte-downloads-bei-releases). Für den ersten Einsatz die Projektdateien übertragen und Pages wie unten beschrieben aktivieren.
+Das Repository [mbuechner/ddb-werkzeuge](https://github.com/mbuechner/ddb-werkzeuge) hat Workflows für Prüfungen, GitHub Pages und [versionierte Downloads](#versionierte-downloads-bei-releases). Die [öffentliche Downloadseite](https://mbuechner.github.io/ddb-werkzeuge/) wird bei jedem erfolgreichen Deployment des Standardbranchs aktualisiert.
 
 ## Einmalige Einrichtung
 
@@ -30,7 +30,7 @@ Der Workflow verwendet den von GitHub bereitgestellten Token. Ein zusätzlicher 
 
 Das Veröffentlichungspaket entsteht aus einer ausdrücklichen Dateiliste unter `.cache/pages/`. Der Ordner `references/` ist durch `.gitignore` vollständig vom Repository ausgeschlossen und bleibt ausschließlich lokal. Styleguide-PDFs, weitere Originalvorlagen, eigene Vorträge und Archive gehören auch nicht zum Pages-Paket.
 
-Die zentrale CSS-Adresse wird beispielsweise:
+Die fünf Themes sind unter diesen Adressen erreichbar.
 
 ```text
 https://mbuechner.github.io/ddb-werkzeuge/ddb-rot.css
@@ -84,7 +84,7 @@ Zum Prüfen die drei ZIP-Dateien und `SHA256SUMS` in denselben Ordner herunterla
 Die zentrale CSS-Adresse auf GitHub Pages folgt dem Standardbranch. Für ein bestimmtes Release lässt sich ein Theme direkt über das Tag abrufen:
 
 ```text
-https://raw.githubusercontent.com/mbuechner/ddb-werkzeuge/v3.0.0/marp/ddb-rot.css
+https://raw.githubusercontent.com/mbuechner/ddb-werkzeuge/v0.0.2/marp/ddb-rot.css
 ```
 
 Für eine unveränderliche Referenz kann anstelle des Tags die vollständige Commit-ID verwendet werden.
